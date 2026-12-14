@@ -11,3 +11,7 @@ For a read-only view, from the repo root run:
     python3 tools/view_workflow.py projects/<workflow>/04-workflow/package/my-workflow-package.html projects/<workflow>/04-workflow/package/workflow-view.html
 
 After edits in the Vault interface, save the corrected HTML or export its JSON. Regenerate the view from that saved file.
+
+## Building a runnable workflow
+
+For a live build, follow references/build-a-workflow.md in the method repository. Use assets/build-method/review.md to record the actual tests and first unsupported decision. Keep the fresh operator independent of development. Record separately whether the handoff works and whether the owner has approved the live result.

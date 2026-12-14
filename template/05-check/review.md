@@ -22,3 +22,7 @@ Pass only when the response identifies a relevant cue, defends a choice against 
 ## Owner review of the work in chat
 
 Show the actual candidate artifact and ask the acceptance question on its card. Use the chat feedback to revise and show the result. Save the selected version and review status in [the case run record](../04-workflow/run.md). Apply the same check to intermediate handoffs and the final output. A request to try a revision records a pending review until a version is selected.
+
+## Building a runnable workflow
+
+For a live build, follow references/build-a-workflow.md in the method repository. Use assets/build-method/review.md to record the actual tests and first unsupported decision. Keep the fresh operator independent of development. Record separately whether the handoff works and whether the owner has approved the live result.

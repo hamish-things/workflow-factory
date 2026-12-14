@@ -37,7 +37,7 @@ def inventory(directory, depth=4, output=None):
                 nodes=rows)
 
 
-def prepare(spec):
+def prepare(spec, directory=None, verify=False):
     """Check parentage and navigation before emitting any HTML."""
     if not isinstance(spec, dict) or not isinstance(spec.get("nodes"), list) or not spec["nodes"]:
         raise ValueError("Provide a non-empty nodes list.")
@@ -48,10 +48,13 @@ def prepare(spec):
         if not isinstance(row, dict):
             raise ValueError("Each node must be an object.")
         node = dict(row, children=[])
+        # Only the local snapshot can supply these indicators.
+        node.pop("presence", None)
+        node.pop("evidence", None)
         key, name, parent = node.get("id"), node.get("name"), node.get("parent")
         if not isinstance(key, str) or not key or key in nodes:
             raise ValueError(f"Invalid or duplicate id: {key}")
-        if not isinstance(name, str) or name in ("", ".", "..") or "/" in name:
+        if not isinstance(name, str) or name in ("", ".", "..") or Path(name).name != name:
             raise ValueError(f"{key}: use one path component as the name.")
         if key == root:
             if parent is not None or node.get("kind") != "Folder":
@@ -88,20 +91,65 @@ def prepare(spec):
         require(option.get("target"))
         for key in option.get("include", []):
             require(key)
-    return dict(spec, nodes=list(nodes.values()), root=root)
+    result = dict(spec, nodes=list(nodes.values()), root=root,
+                  snapshot=directory is not None, checks=verify)
+    if directory is not None:
+        snapshot(nodes, Path(directory).resolve(), verify)
+        result["status"] = "Snapshot"
+    elif verify:
+        raise ValueError("--verify requires --directory.")
+    return result
 
 
-def render(spec):
-    data = json.dumps(prepare(spec), ensure_ascii=False, separators=(",", ":"))
+def snapshot(nodes, directory, verify):
+    """Match the listed paths, without following symlinks or guessing route names."""
+    if not directory.is_dir():
+        raise ValueError("Provide a directory.")
+    if verify:
+        if __package__:
+            from .verdict import verified
+        else:
+            from verdict import verified
+    folders = {}
+    for key, node in nodes.items():
+        if any(part.startswith("{") and part.endswith("}") for part in node["path"].split("/")):
+            continue
+        parent = node.get("parent")
+        path = directory / node["path"]
+        safe = (parent is None or parent in folders) and not path.is_symlink()
+        if node["kind"] == "Folder":
+            if not safe or not path.is_dir():
+                node["presence"] = "needed"
+                continue
+            folders[key] = path
+            if verify:
+                check = path / "check.md"
+                if check.is_symlink() or not check.is_file():
+                    node["evidence"] = "missing"
+                elif verified(path, node.get("step")):
+                    node["evidence"] = "verified"
+                else:
+                    node["evidence"] = "invalid"
+        elif safe and path.is_file():
+            node["presence"] = "present"
+            if verify and nodes[parent].get("evidence") == "verified" and verified(
+                    folders[parent], nodes[parent].get("step"), outputs=[path]):
+                node["evidence"] = "verified"
+        else:
+            node["presence"] = "needed"
+
+
+def render(spec, directory=None, verify=False):
+    data = json.dumps(prepare(spec, directory, verify), ensure_ascii=False, separators=(",", ":"))
     # Keep filenames and descriptions inert, even if they contain a closing script tag.
     return TEMPLATE.read_text(encoding="utf-8").replace("__FOLDER_DATA__", data.replace("<", "\\u003c"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--spec", type=Path, help="Proposed folder structure as JSON")
-    source.add_argument("--directory", type=Path, help="Take a names-only snapshot of this folder")
+    parser.add_argument("--spec", type=Path, help="Proposed tree or expected paths as JSON")
+    parser.add_argument("--directory", type=Path, help="Inventory this folder or compare it with --spec")
+    parser.add_argument("--verify", action="store_true", help="Read local checks and hash their evidence")
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument("-o", "--output", type=Path, required=True)
     args = parser.parse_args()
@@ -112,9 +160,11 @@ def main():
             raise ValueError("Keep the proposal separate from the output.")
         if args.spec:
             spec = json.loads(args.spec.read_text(encoding="utf-8"))
-        else:
+        elif args.directory:
             spec = inventory(args.directory, args.depth, args.output)
-        page = render(spec)
+        else:
+            raise ValueError("Provide --spec or --directory.")
+        page = render(spec, args.directory, args.verify)
         args.output.write_text(page, encoding="utf-8")
     except (ValueError, OSError, TypeError, AttributeError) as exc:
         parser.error(str(exc))

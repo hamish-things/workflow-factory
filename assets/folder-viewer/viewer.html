@@ -17,6 +17,13 @@ header .brand{font-weight:650;gap:10px;letter-spacing:-.25px}
 .tag{font-size:12px;background:#f2f4f7;color:#586579;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .blue{color:var(--b);background:#eaf2ff}
 .green{color:#176955;background:#e6f5ef}
+.mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;border-radius:50%;font:700 14px/1 system-ui}
+.present{color:#08663f;background:#d8f5e6}
+.needed{color:#884900;background:#ffedbb}
+.verified{color:#214d91;background:#deebff}
+.nodename+.mark{margin-left:auto}
+#legend{flex-wrap:wrap;gap:5px 12px}
+#legend>span,.tags .tag{display:inline-flex;align-items:center;gap:4px}
 main{margin:auto;max-width:1230px;padding:clamp(14px,2.5vw,30px);display:flex;flex-direction:column;height:calc(100dvh - 56px);min-height:480px}
 .row{justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px}
 h1,h2,p{margin:0}
@@ -75,6 +82,8 @@ code{font:12px/1.5 var(--mono);overflow-wrap:anywhere;background:#eef2f7;padding
 .small{font-size:12px;color:var(--mut);gap:7px;line-height:1.4;padding:10px 14px;border-top:1px solid var(--line);flex:none}
 .small button{margin-left:auto;color:var(--b);font-weight:550}
 .small svg{color:#6380ac}
+.jump .mark{display:inline-flex;margin:0}
+.jump .mark svg,.small .mark svg{color:inherit}
 .back{display:none}
 .seg{gap:8px}
 .seg .back{padding:6px 8px;margin-left:-8px;color:var(--b)}
@@ -127,13 +136,14 @@ article{display:none;flex:1}
 </style></head><body>
 <header><div class="brand"><span class="logo" id="logo"></span><span id="brand"></span><span class="mut" id="section"></span></div><span id="status" class="tag"></span></header>
 <main><div class="row"><div><h1 id="title"></h1><p id="subtitle"></p></div><label class="picker" id="picker"><span id="branch"></span><select id="pick" aria-label="Filter by route"></select><span id="down"></span></label></div>
-<div class="layout"><aside><div class="bar">Folder structure<div class="right"><button id="expand" class="icon" aria-label="Expand all" title="Expand all"></button><button id="collapse" class="icon" aria-label="Collapse all" title="Collapse all"></button></div></div><nav id="tree" aria-label="Folders and files"></nav><div class="small"><span id="hint"></span> Select a name to inspect it <button id="overview">Overview</button></div></aside>
+<div class="layout"><aside><div class="bar">Folder structure<div class="right"><button id="expand" class="icon" aria-label="Expand all" title="Expand all"></button><button id="collapse" class="icon" aria-label="Collapse all" title="Collapse all"></button></div></div><nav id="tree" aria-label="Folders and files"></nav><div class="small" id="legend" hidden></div><div class="small"><span id="hint"></span> Select a name to inspect it <button id="overview">Overview</button></div></aside>
 <article><div class="bar"><div class="seg" style="min-width:0;flex:1"><button id="back" class="back">‹ Tree</button><div class="path"><span id="path"></span><b id="copied"></b><button id="copy" class="icon" title="Copy relative path" aria-label="Copy relative path"></button></div></div></div><div id="detail" aria-live="polite"></div></article></div></main>
 <script type="application/json" id="spec">__FOLDER_DATA__</script>
 <script>
 const $=id=>document.getElementById(id);
 const icons={plan:'<path d="M3 3h18v18H3zM3 14h8m-2 0V3m5 7h7M16 21v-6"/>',branch:'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M18 8c0 8-12 2-12 9"/>',chev:'<path d="m9 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',expand:'<path d="m7 8 5-5 5 5M7 16l5 5 5-5"/>',collapse:'<path d="m7 3 5 5 5-5M7 21l5-5 5 5"/>',hint:'<path d="M5 3l15 9-7 2-3 7z"/>',file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/>',folder:'<path fill="#92bdf5" stroke="#6399e4" stroke-width="1.2" d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M3 9h18" stroke="#dfedff" stroke-width="1.3"/>',json:'<path d="M9 3Q6 3 6 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M15 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3"/>',arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>'};
 function icon(k,n=16,color='currentColor'){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'}
+icons.lock='<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>';
 for(const id of ['expand','collapse','copy','hint','branch','down'])$(id).innerHTML=icon(id);$('logo').innerHTML=icon('plan',19);
 const spec=JSON.parse($('spec').textContent);
 const nodes=new Map(spec.nodes.map(node=>[node.id,node]));
@@ -171,6 +181,31 @@ $('picker').hidden=!routes.length;
 $('pick').add(new Option('All input routes',''));
 for(const r of routes)$('pick').add(new Option(r.label||title(node(r.target)),r.target));
 
+const labels={present:'File present',needed:'Needed',verified:'Verified'};
+function mark(parent,state,withText=false){
+  const badge=make(parent,'span','mark '+state,state==='present'?'✓':state==='needed'?'!':'');
+  if(state==='verified')badge.innerHTML=icon('lock',15);
+  if(withText){
+    badge.setAttribute('aria-hidden','true');
+    parent.append(labels[state]);
+  }else{
+    badge.title=labels[state];
+    badge.setAttribute('role','img');
+    badge.setAttribute('aria-label',labels[state]);
+  }
+}
+function markers(parent,x,withText=false){
+  for(const state of [x.presence,x.evidence==='verified'?'verified':null]){
+    if(state)mark(withText?make(parent,'span','tag'):parent,state,withText);
+  }
+}
+if(spec.snapshot){
+  $('legend').hidden=false;
+  for(const state of Object.keys(labels)){
+    if(state!=='verified'||spec.checks)mark(make($('legend'),'span'),state,true);
+  }
+}
+
 function tree(){
   const frame=document.createDocumentFragment();
   const pad=mobile()?13:15;
@@ -187,6 +222,7 @@ function tree(){
     image(b,folder(x)?'folder':x.name.endsWith('.json')?'json':x.name.endsWith('.dxf')?'plan':'file',
           folder(x)?18:16,x.name.endsWith('.dxf')?'#19806d':'#7388a5');
     make(b,'span','nodename',x.name==='{route}'&&route?node(route.target).name:x.name);
+    markers(b,x);
     if(id===route?.target)make(b,'i','dot');
     b.onclick=e=>{
       if(items.length&&(toggle.contains(e.target)||(!mobile()&&id===selected))){
@@ -211,7 +247,15 @@ function detail(){
   const tags=make(panel,'div','tags');
   make(tags,'span','tag blue',x.kind);
   if(x.scope)make(tags,'span','tag green',x.scope);
+  markers(tags,x,true);
   make(panel,'h2','',title(x));
+  if(x.presence==='needed')make(panel,'p','lead','The expected '+(folder(x)?'folder':'file')+' was absent or unusable at this path when scanned.');
+  else if(x.evidence==='verified')make(panel,'p','lead',folder(x)
+    ?'This folder’s check passed when scanned. The lock covers only its recorded outputs and dependencies.'
+    :'This file is a named output of its folder’s passing check. The recorded files matched when scanned.');
+  else if(x.evidence==='invalid')make(panel,'p','lead','The local check failed, was out of date or could not be validated.');
+  else if(x.evidence==='missing')make(panel,'p','lead','No local check was found for this folder.');
+  else if(x.presence==='present')make(panel,'p','lead',spec.checks?'No current local check verified this file as an output.':'Only file presence was checked.');
   if(x.plain){
     const block=make(panel,'div','plain');
     make(block,'b','','In plain English');
@@ -226,6 +270,7 @@ function detail(){
     const desc=make(b,'div');
     make(desc,'b','',label||dest.name);
     if(summary||dest.title)make(desc,'span','',summary||dest.title);
+    markers(b,dest);
     image(b,'chev',17);
     b.onclick=()=>show(key);
   }

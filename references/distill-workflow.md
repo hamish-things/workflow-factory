@@ -9,6 +9,10 @@ Use this pipeline when a course, recording, interview or worked example needs to
 - Copy the template once per distinct extraction. Save changing work in that copy. Start with the [extraction plan](../template/00-plan/plan.md). Record current state in [STATUS.md](../template/STATUS.md). Keep expert material, reconstructed guidance, observed run choices and tests linked in their own records.
 - The [production quality standard](production-quality.md) governs any execution of the recovered workflow, including a one-shot. The [canvas guide](workflow-canvas.md) governs checklist and evidence records. Render the [distillation catalogue](../template/distillation-map.json) with `python3 scripts/workflow_canvas.py template/distillation-map.json` to inspect the extraction workflow itself. The map produced in stage 04 describes the recovered job.
 
+## Build the next stage
+
+When the owner is developing a workflow through a live project, use the [stage development cycle](build-a-workflow.md) inside extraction and testing. Keep a single operator for runs of the resulting workflow. Use parallelism for independent development tasks when authorised.
+
 ## Choose the work structure and reviewers
 
 Start with the repeat unit. In ICM, an extraction is a pipeline when successive steps hand forward different work products. The result may be a single saved prompt, a pipeline, a library of records, a knowledge bundle or another structure that fits what people actually do. Use the [ICM design rules](../source-examples/community-workflow-kit/workflow-package-builder/references/icm-design-rules.md) when choosing that structure. Keep the root router short and put repeatable working instructions in the stage that uses them.
@@ -20,7 +24,7 @@ Make one lead responsible for the plan, the joined trace, conflict resolution an
 - **A cold operator** receives the frozen workflow and a new case at the designated cutoff. Withhold the worked solution, lead's rationale, later-stage outputs and evaluator notes. A reviewer who already saw the intended solution can do a walkthrough. Record actual independence before claiming cold evidence.
 - **A production reviewer** gets the promised result and acceptance criteria, then inspects the actual finished artifact in its intended use. A person or separate agent can do this where useful and authorized. Record any review that remains untested.
 
-Give each delegate a short packet with its task, permitted inputs, output path, check and return condition. Assign separate output files when delegates work concurrently. The lead records how their outputs were combined and which version passed. Use independent operators or subagents where authorized and available. A small single-source extraction may need one lead and one fresh check. Continue source work when an independent reviewer is unavailable and report the missing check. Group together choices that depend on one another. Parallel production work uses one frozen brief and one set of creative or technical decisions where consistency matters.
+Give each delegate a short packet with its task, permitted inputs, output path, check and return condition. Assign separate output files when delegates work concurrently. The lead records how their outputs were combined and which version passed. Use independent operators or subagents where authorized and available. A small single-source extraction may need one lead and one fresh check. Continue source work when an independent reviewer is unavailable and report the missing check. Group together choices that depend on one another. Keep a frozen brief and one set of creative or technical decisions across the work.
 
 ## Run boundaries
 

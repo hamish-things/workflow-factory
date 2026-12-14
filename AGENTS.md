@@ -1,4 +1,6 @@
-# Workflow extraction method
+# Workflow Factory
+
+When co-building a workflow from a live case, follow [Build a workflow one stage at a time](references/build-a-workflow.md). Agree on the next output, test the stage in isolation, then connect it. Separate development roles from the single operator who runs the result.
 
 For a method review, open STRUCTURE.md and README.md. Work on the reusable method here. Keep case evidence and generated packages in separate projects.
 

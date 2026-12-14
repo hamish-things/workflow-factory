@@ -3,7 +3,11 @@
 The [distillation pipeline](references/distill-workflow.md) turns source material into reviewed instructions by passing a plan, source inventory, worked trace, decision records and stage handoffs through validation.
 
 ```text
-workflow-extraction-method/
+workflow-factory/
+├── references/build-a-workflow.md     Build and test one stage at a time
+├── assets/build-method/              Stage contract and development review
+├── scripts/cold_case.py              Freeze and check an unfamiliar case
+├── scripts/verdict.py                Write and inspect per-step checks
 ├── README.md                         What counts as a decision
 ├── AGENTS.md                         Where an agent starts
 ├── STRUCTURE.md                      This map
