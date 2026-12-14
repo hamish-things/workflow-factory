@@ -7,6 +7,9 @@ workflow-extraction-method/
 ├── README.md                         What counts as a decision
 ├── AGENTS.md                         Where an agent starts
 ├── STRUCTURE.md                      This map
+├── scripts/folder_viewer.py          Render a proposed tree or directory snapshot
+├── assets/folder-viewer/             Shared HTML template and sample specification
+├── references/folder-viewer.md       Sidebar viewer commands and data format
 ├── source-examples/
 │   ├── community-workflow-kit/       Original Vault kit
 │   │   ├── 00-START-HERE.md

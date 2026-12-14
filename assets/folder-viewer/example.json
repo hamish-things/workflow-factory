@@ -1,0 +1,34 @@
+{
+  "title": "Prepare a document",
+  "label": "Example workflow",
+  "section": "Stage 1.0",
+  "status": "Proposal",
+  "start": "prepare",
+  "open": ["source"],
+  "routes": [
+    {"label": "Scanned pages", "target": "scan"},
+    {"label": "Editable document", "target": "text"}
+  ],
+  "nodes": [
+    {"id": "root", "name": "document-workflow", "kind": "Folder", "title": "Document workflow"},
+    {"id": "stages", "parent": "root", "name": "stages", "kind": "Folder", "title": "Reusable instructions"},
+    {
+      "id": "prepare", "parent": "stages", "name": "1.0_prepare", "kind": "Folder",
+      "title": "Prepare the text", "scope": "Reusable",
+      "plain": "Choose how to get text from the document, then check it against the original.",
+      "linksTitle": "Steps",
+      "links": [
+        {"target": "source", "label": "Read the source", "number": "1.1", "useRoute": true},
+        {"target": "check", "label": "Check the text", "number": "1.2"}
+      ]
+    },
+    {"id": "source", "parent": "prepare", "name": "1.1_read", "kind": "Folder", "title": "Choose an input"},
+    {"id": "scan", "parent": "source", "name": "scan", "kind": "Folder", "title": "Recognise text from scans", "plain": "Turn page images into editable text and flag uncertain words.", "next": "check"},
+    {"id": "text", "parent": "source", "name": "text", "kind": "Folder", "title": "Extract existing text", "plain": "Copy the text in reading order and keep headings with their sections.", "next": "check"},
+    {"id": "check", "parent": "prepare", "name": "1.2_check", "kind": "Folder", "title": "Review the draft"},
+    {"id": "contract", "parent": "check", "name": "CONTEXT.md", "kind": "Instructions", "title": "Check the text", "plain": "Check every heading and flagged word against the source.", "parts": [["If a page is missing", "Request it before releasing the text."]], "next": "output"},
+    {"id": "runs", "parent": "root", "name": "runs", "kind": "Folder"},
+    {"id": "run", "parent": "runs", "name": "{run-id}", "kind": "Folder"},
+    {"id": "output", "parent": "run", "name": "document.md", "kind": "Output", "scope": "Per run", "title": "Checked text", "lead": "One reviewed document for the next stage."}
+  ]
+}

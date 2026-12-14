@@ -14,6 +14,10 @@ You can also download the repository, name the extracted folder `course-to-workf
 
 [Open the repository map](STRUCTURE.md) · [Vault starter kit](source-examples/community-workflow-kit/00-START-HERE.md)
 
+## Explore a folder structure
+
+Use the [shared folder viewer](references/folder-viewer.md) to explore a proposed workflow or inspect an existing folder in the sidebar. The [example](assets/folder-viewer/example.json) shows two input routes, contract descriptions and a per-run handoff.
+
 ## Use it with a course
 
 Ask “I have this course. Recover the workflow the instructor teaches and show me the canvas.” Supply the course and the result you want to produce. The skill checks coverage, reads each selected lesson alongside its visuals and resources, checks the lesson records against the originals, and maps the decisions and handoffs. Existing course tutorials remain the teaching reference.

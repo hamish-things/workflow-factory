@@ -1,0 +1,299 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folder structure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#202939;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--b:#235dc1;--mut:#647184;--line:#e1e5eb;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;text-align:left}
+button:hover{color:var(--b)}
+button:focus-visible,select:focus-visible{outline:2px solid #4686f4;outline-offset:-2px}
+svg{flex:none;vertical-align:middle}
+header,.row,.right,.path,.bar,.node,.small,.jump,.brand,.tags,.seg{display:flex;align-items:center}
+header,.bar,.jump{justify-content:space-between}
+header{height:56px;border-bottom:1px solid var(--line);background:#fff;padding:0 clamp(16px,3vw,42px);gap:8px}
+header .brand{font-weight:650;gap:10px;letter-spacing:-.25px}
+.logo{background:#265fc5;color:white;padding:5px;border-radius:8px}
+.slash{color:#b0b9c4;font-weight:400}
+.mut{color:var(--mut);font-weight:450}
+.tag{font-size:12px;background:#f2f4f7;color:#586579;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.blue{color:var(--b);background:#eaf2ff}
+.green{color:#176955;background:#e6f5ef}
+main{margin:auto;max-width:1230px;padding:clamp(14px,2.5vw,30px);display:flex;flex-direction:column;height:calc(100dvh - 56px);min-height:480px}
+.row{justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,32px);font-weight:650;line-height:1.2;letter-spacing:-1px}
+h1+p{color:var(--mut);font-size:14px;margin-top:6px}
+.picker{position:relative;display:flex;align-items:center;border:1px solid #cfd7e2;background:white;padding:0 10px;border-radius:8px;color:var(--b);height:38px;gap:7px;box-shadow:0 1px 2px #132a4d06}
+.picker select{z-index:1;appearance:none;color:#213656;font-size:13px;font-weight:550;background:none;border:0;padding:0 30px 0 36px;margin:0 -10px 0 -35px;height:100%;width:calc(100% + 20px)}
+.picker #down,.picker #branch{position:absolute;right:9px;pointer-events:none;display:grid;place-items:center}
+.picker #branch{left:10px;right:auto}
+.picker select{margin:0 -10px}
+.picker:focus-within{outline:2px solid var(--b)}
+select:focus-visible{outline:0}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,37%) minmax(0,1fr);border:1px solid #dce1ea;background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px #15264304}
+aside,article{display:flex;flex-direction:column;min-height:0;min-width:0}
+aside{border-right:1px solid var(--line);background:#fcfdff}
+.bar{height:46px;flex:none;border-bottom:1px solid var(--line);padding:0 16px;font-weight:600;font-size:13px}
+.right{gap:5px}
+.icon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;color:var(--mut);flex:none}
+.icon:hover{background:#e9eef6}
+#tree,#detail{overflow:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;overscroll-behavior:contain}
+#tree{padding:10px;flex:1}
+.node{width:100%;font:13px/1.2 var(--mono);color:#37465a;min-height:31px;text-align:left;white-space:nowrap;border-radius:6px;position:relative;gap:6px;padding-right:6px}
+.node.folder{font-weight:540}
+.nodename{overflow:hidden;text-overflow:ellipsis}
+.node:hover{background:#eff3fa}
+.node.current{background:#e2edff;color:#144fae;font-weight:600}
+.chev{width:17px;height:26px;flex:none;display:grid;place-items:center;color:#748297}
+.chev:hover{color:#174681}
+.open{transform:rotate(90deg)}
+.line{position:absolute;top:0;bottom:0;border-left:1px solid #dde4ed;pointer-events:none}
+.dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#2b70d6;flex:none}
+.path{justify-content:flex-start;gap:8px;min-width:0;width:100%;font:12px/1.3 var(--mono);color:var(--mut);white-space:nowrap}
+.path span{overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;flex:1;unicode-bidi:plaintext}
+.path b{font-weight:500;color:#16705d}
+#detail{padding:clamp(20px,3.1vw,40px);flex:1}
+.tags{gap:6px;flex-wrap:wrap;margin-bottom:13px}
+h2{font-size:clamp(23px,2.7vw,31px);font-weight:650;letter-spacing:-.85px;line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
+.lead{color:#506076;margin-top:12px;font-size:15px;line-height:1.55;max-width:65ch}
+.part{margin-top:21px}
+.part h3{font-size:14px;margin:0 0 5px;letter-spacing:-.15px}
+.part p,.lead,.jump span,.note{overflow-wrap:anywhere}
+.part p{color:#46566b;line-height:1.55}
+code{font:12px/1.5 var(--mono);overflow-wrap:anywhere;background:#eef2f7;padding:2px 4px;border-radius:4px}
+.jump{border-bottom:1px solid var(--line);gap:12px;width:100%;padding:13px 0}
+.jump:last-child{border:0}
+.jump b{font-size:14px;font-weight:600;display:block;overflow-wrap:anywhere}
+.jump span{display:block;font-size:13px;color:#627187;margin-top:1px}
+.jump svg{color:#7790b1}
+.jump:hover svg{color:var(--b)}
+.idx{font:600 12px var(--mono);padding:6px;border-radius:6px;background:#eaf2ff;color:var(--b);align-self:flex-start}
+.jump div{flex:1}
+.jump strong{font:12px var(--mono);overflow-wrap:anywhere}
+.note{border-left:3px solid #6b98dd;padding:12px 14px;background:#f4f8ff;font-size:13px;line-height:1.55;color:#344e75;margin:19px 0 0;border-radius:0 7px 7px 0}
+.note b{display:block;margin-bottom:3px}
+.links{border-top:1px solid var(--line);margin-top:20px}
+.small{font-size:12px;color:var(--mut);gap:7px;line-height:1.4;padding:10px 14px;border-top:1px solid var(--line);flex:none}
+.small button{margin-left:auto;color:var(--b);font-weight:550}
+.small svg{color:#6380ac}
+.back{display:none}
+.seg{gap:8px}
+.seg .back{padding:6px 8px;margin-left:-8px;color:var(--b)}
+.label{font-size:11px;color:#66768b;letter-spacing:1px;text-transform:uppercase;font-weight:650;margin:22px 0 4px}
+@media(max-width:835px){.row{margin-bottom:14px}
+.layout{grid-template-columns: minmax(264px,42%) minmax(0,1fr)}
+.node{font-size:12px}
+main{padding:14px}
+.bar{padding:0 10px}
+#tree{padding:6px}
+.lead{font-size:14px}
+.small{font-size:11px}
+.row p{display:none}
+.picker{height:34px}
+#detail{padding:20px}
+.row h1{font-size:23px}}
+@media(max-width:635px){header{height:46px;font-size:13px}
+main{height:calc(100dvh - 46px);min-height:360px;padding:10px}
+.row{gap:10px;margin:5px 3px 12px}
+.row h1{font-size:22px}
+.picker{width:100%;height:35px}
+.layout{display:flex;flex-direction:column;border-radius:10px}
+aside{flex:1;border:0}
+article{display:none;flex:1}
+.showDetail aside{display:none}
+.showDetail article{display:flex}
+.back{display:inline-flex;align-items:center;gap:3px}
+.node{font-size:13px;min-height:34px}
+.bar{height:43px}
+.small{font-size:12px}
+#tree{padding:8px}
+.path{width:auto;flex:1;overflow:hidden}
+.seg{width:100%}
+#detail{padding:19px}
+.lead{font-size:15px}
+.chev{width:22px}
+.small button{min-height:24px}}
+.plain{margin:15px 0 0;padding:12px 16px 13px;background:#f0f6ff;border-radius:9px;color:#243e60;line-height:1.5;font-size:15px;text-wrap:pretty}
+.plain b{display:block;color:#215bb1;font-size:12px;margin-bottom:4px;letter-spacing:.1px}
+.plain+.lead{font-size:14px}
+.part p,.jump span,.note,.lead{overflow-wrap:anywhere}
+.idx{white-space:nowrap;min-width:33px;text-align:center}[hidden]{display:none!important}
+.brand,h1,.row>div,.jump b{min-width:0;overflow-wrap:anywhere}
+.brand #brand{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#section{white-space:nowrap}
+.node{font-family:var(--mono)}
+.path span{direction:ltr;overflow:auto;scrollbar-width:none}
+@media(max-width:635px){.brand{flex:1}
+.picker{flex:none}}
+</style></head><body>
+<header><div class="brand"><span class="logo" id="logo"></span><span id="brand"></span><span class="mut" id="section"></span></div><span id="status" class="tag"></span></header>
+<main><div class="row"><div><h1 id="title"></h1><p id="subtitle"></p></div><label class="picker" id="picker"><span id="branch"></span><select id="pick" aria-label="Filter by route"></select><span id="down"></span></label></div>
+<div class="layout"><aside><div class="bar">Folder structure<div class="right"><button id="expand" class="icon" aria-label="Expand all" title="Expand all"></button><button id="collapse" class="icon" aria-label="Collapse all" title="Collapse all"></button></div></div><nav id="tree" aria-label="Folders and files"></nav><div class="small"><span id="hint"></span> Select a name to inspect it <button id="overview">Overview</button></div></aside>
+<article><div class="bar"><div class="seg" style="min-width:0;flex:1"><button id="back" class="back">‹ Tree</button><div class="path"><span id="path"></span><b id="copied"></b><button id="copy" class="icon" title="Copy relative path" aria-label="Copy relative path"></button></div></div></div><div id="detail" aria-live="polite"></div></article></div></main>
+<script type="application/json" id="spec">__FOLDER_DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const icons={plan:'<path d="M3 3h18v18H3zM3 14h8m-2 0V3m5 7h7M16 21v-6"/>',branch:'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M18 8c0 8-12 2-12 9"/>',chev:'<path d="m9 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',expand:'<path d="m7 8 5-5 5 5M7 16l5 5 5-5"/>',collapse:'<path d="m7 3 5 5 5-5M7 21l5-5 5 5"/>',hint:'<path d="M5 3l15 9-7 2-3 7z"/>',file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/>',folder:'<path fill="#92bdf5" stroke="#6399e4" stroke-width="1.2" d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M3 9h18" stroke="#dfedff" stroke-width="1.3"/>',json:'<path d="M9 3Q6 3 6 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M15 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3"/>',arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>'};
+function icon(k,n=16,color='currentColor'){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'}
+for(const id of ['expand','collapse','copy','hint','branch','down'])$(id).innerHTML=icon(id);$('logo').innerHTML=icon('plan',19);
+const spec=JSON.parse($('spec').textContent);
+const nodes=new Map(spec.nodes.map(node=>[node.id,node]));
+const routes=spec.routes||[];
+const routeIds=new Set(routes.map(r=>r.target));
+const start=spec.start||spec.root;
+const mobile=()=>matchMedia('(max-width:635px)').matches;
+const initial=()=>new Set([spec.root,...(spec.open||[])]);
+let opened=initial(), selected=start, route=null;
+const node=id=>nodes.get(id);
+const title=x=>x.title||x.name;
+const folder=x=>x.kind==='Folder';
+const children=x=>x.children.filter(i=>!route||!routeIds.has(i)||i===route.target||route.include?.includes(i));
+const path=x=>(x.path||x.name).replace('{route}',()=>route?node(route.target).name:'{route}')+(folder(x)?'/':'');
+
+// Only the built-in icons use markup. All strings from the manifest are text.
+function make(parent,tag,cls='',text=''){
+  const el=document.createElement(tag);
+  el.className=cls;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function image(parent,name,size=16,color='currentColor'){
+  const span=make(parent,'span');
+  span.innerHTML=icon(name,size,color);
+  return span;
+}
+$('brand').textContent=spec.label||'Workflow';
+$('section').textContent=spec.section?'/ '+spec.section:'';
+$('status').textContent=spec.status||'Proposal';
+document.title=$('title').textContent=spec.title||node(spec.root).name;
+$('subtitle').textContent=spec.subtitle||'';
+$('picker').hidden=!routes.length;
+$('pick').add(new Option('All input routes',''));
+for(const r of routes)$('pick').add(new Option(r.label||title(node(r.target)),r.target));
+
+function tree(){
+  const frame=document.createDocumentFragment();
+  const pad=mobile()?13:15;
+  function paint(id,depth){
+    const x=node(id), items=children(x), open=opened.has(id);
+    const b=make(frame,'button','node'+(folder(x)?' folder':'')+(selected===id?' current':''));
+    b.title=path(x);
+    b.style.paddingLeft=(depth*pad+2)+'px';
+    b.setAttribute('aria-current',String(id===selected));
+    if(items.length)b.setAttribute('aria-expanded',String(open));
+    for(let i=0;i<depth;i++)make(b,'i','line').style.left=(i*pad+(mobile()?13:10))+'px';
+    const toggle=make(b,'span','chev');
+    if(items.length)image(toggle,'chev',14).className=open?'open':'';
+    image(b,folder(x)?'folder':x.name.endsWith('.json')?'json':x.name.endsWith('.dxf')?'plan':'file',
+          folder(x)?18:16,x.name.endsWith('.dxf')?'#19806d':'#7388a5');
+    make(b,'span','nodename',x.name==='{route}'&&route?node(route.target).name:x.name);
+    if(id===route?.target)make(b,'i','dot');
+    b.onclick=e=>{
+      if(items.length&&(toggle.contains(e.target)||(!mobile()&&id===selected))){
+        if(open)opened.delete(id);else opened.add(id);
+        const index=Array.from($('tree').children).indexOf(b);
+        tree();
+        $('tree').children[index]?.focus({preventScroll:true});
+      }else show(id,true,false);
+    };
+    if(open)items.forEach(i=>paint(i,depth+1));
+  }
+  paint(spec.root,0);
+  $('tree').replaceChildren(frame);
+}
+
+function detail(){
+  const x=node(selected), panel=$('detail');
+  $('path').textContent=$('path').title=path(x);
+  $('path').scrollLeft=$('path').scrollWidth;
+  $('copied').textContent='';
+  panel.replaceChildren();
+  const tags=make(panel,'div','tags');
+  make(tags,'span','tag blue',x.kind);
+  if(x.scope)make(tags,'span','tag green',x.scope);
+  make(panel,'h2','',title(x));
+  if(x.plain){
+    const block=make(panel,'div','plain');
+    make(block,'b','','In plain English');
+    make(block,'p','',x.plain);
+  }
+  if(x.lead)make(panel,'p','lead',x.lead);
+  function jump(parent,key,label,summary,number){
+    const dest=node(key);
+    const b=make(parent,'button','jump');
+    if(number)make(b,'span','idx',number);
+    else image(b,folder(dest)?'folder':'file',18,'#657e9e');
+    const desc=make(b,'div');
+    make(desc,'b','',label||dest.name);
+    if(summary||dest.title)make(desc,'span','',summary||dest.title);
+    image(b,'chev',17);
+    b.onclick=()=>show(key);
+  }
+  if(x.links?.length){
+    if(x.linksTitle)make(panel,'div','label',x.linksTitle);
+    for(const link of x.links){
+      if(route&&link.useRoute)jump(panel,route.target,title(node(route.target)),route.label,link.number);
+      else jump(panel,link.target,link.label,link.summary,link.number);
+    }
+  }
+  for(const [heading,body] of x.parts||[]){
+    const part=make(panel,'div','part');
+    make(part,'h3','',heading);
+    make(part,'p','',body);
+  }
+  if(x.note){
+    const note=make(panel,'div','note');
+    make(note,'b','',x.noteTitle||'Design note');
+    make(note,'p','',x.note);
+  }
+  const rest=children(x).filter(i=>!x.links?.some(link=>link.target===i));
+  if(rest.length){
+    const links=make(panel,'div','links');
+    rest.forEach(i=>jump(links,i));
+  }
+  if(x.next)jump(panel,x.next,'Continue to '+title(node(x.next)),path(node(x.next)));
+  panel.scrollTop=0;
+}
+function reveal(){
+  $('tree').querySelector('.current')?.scrollIntoView({block:'nearest'});
+}
+function show(id,inspect=true,scroll=true){
+  selected=id;
+  for(let p=id;p;p=node(p).parent){
+    if(route&&routeIds.has(p)&&p!==route.target&&!route.include?.includes(p)){
+      route=null;
+      $('pick').value='';
+    }
+    if(folder(node(p)))opened.add(p);
+  }
+  document.body.classList.toggle('showDetail',inspect);
+  tree();
+  detail();
+  if(scroll)reveal();
+}
+function reset(inspect){
+  opened=initial();
+  route=routes.find(r=>r.target===$('pick').value);
+  show(route?.target||start,inspect);
+}
+$('pick').onchange=()=>reset(Boolean($('pick').value));
+$('expand').onclick=()=>{opened=new Set(nodes.keys());tree();reveal()};
+$('collapse').onclick=()=>{opened=new Set([spec.root]);show(spec.root,false)};
+$('overview').onclick=()=>{$('pick').value='';reset(true)};
+$('back').onclick=()=>{document.body.classList.remove('showDetail');reveal()};
+document.onkeydown=e=>{if(e.key==='Escape'&&mobile())$('back').click()};
+$('copy').onclick=async()=>{
+  const value=path(node(selected));
+  let ok=false;
+  try{await navigator.clipboard.writeText(value);ok=true}
+  catch{
+    const field=make(document.body,'textarea');
+    field.value=value;
+    field.select();
+    try{ok=document.execCommand('copy')}finally{field.remove()}
+  }
+  $('copied').textContent=ok?'Copied':'Select path';
+  setTimeout(()=>$('copied').textContent='',1600);
+};
+reset(false);
+</script></body></html>
